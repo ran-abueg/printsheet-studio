@@ -23,6 +23,7 @@ import {
   X,
   Question,
   Sun,
+  Moon,
   ArrowsOut,
   FloppyDisk,
   Trash,
@@ -62,6 +63,7 @@ export default function Studio() {
   const [busy, setBusy] = useState('');
   const [error, setError] = useState('');
   const [help, setHelp] = useState(false);
+  const [dark, setDark] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [brightness, setBrightness] = useState(100);
   const [contrast, setContrast] = useState(100);
@@ -109,6 +111,13 @@ export default function Studio() {
         setError('Saved attire could not be loaded. You can still use the built-in suit.');
       });
   }, []);
+  useEffect(() => {
+    if (dark) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+  }, [dark]);
   const deleteAttire = () => {
     setAttire('');
     setTransform(defaultAttireTransform);
@@ -441,6 +450,13 @@ export default function Studio() {
           <a href="#packages">Print packages</a>
           <button onClick={() => setHelp(true)}>
             How it works <ArrowUpRight size={14} />
+          </button>
+          <button
+            aria-label={dark ? 'Light mode' : 'Dark mode'}
+            title={dark ? 'Light mode' : 'Dark mode'}
+            onClick={() => setDark((d) => !d)}
+          >
+            {dark ? <Sun size={14} /> : <Moon size={14} />}
           </button>
         </nav>
         <span className="local-badge">
