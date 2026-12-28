@@ -8,6 +8,18 @@ export const attireTemplates: AttireTemplate[] = [
     category: 'Photographic',
     src: '/attire/photographic/classic-suit.png',
   },
+  {
+    id: 'photo-navy-tie',
+    name: 'Black suit · navy tie',
+    category: 'Photographic',
+    src: '/attire/photographic/black-suit-navy-tie.png',
+  },
+  {
+    id: 'photo-gold-tie',
+    name: 'Three-piece · gold tie',
+    category: 'Photographic',
+    src: '/attire/photographic/black-suit-gold-tie.png',
+  },
 ];
 
 // Trim transparent padding at runtime so uploaded garments retain their proportions.

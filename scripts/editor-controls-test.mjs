@@ -28,6 +28,13 @@ try {
   await ready();
   const original = await pixels();
   await page.getByRole('tab', { name: 'Attire', exact: true }).click();
+  for (const name of [/navy tie/, /gold tie/]) {
+    await page.getByRole('button', { name }).click();
+    await ready();
+    if ((await pixels()) === original) throw new Error('GitHub attire did not render');
+    await page.getByRole('button', { name: 'Delete attire', exact: true }).click();
+    await ready();
+  }
   await page.getByRole('button', { name: /Black suit & tie/ }).click();
   await ready();
   if ((await pixels()) === original) throw new Error('Attire was not applied');
@@ -61,16 +68,14 @@ try {
   if ((await pixels()) === original) throw new Error('Photo transform not rendered');
   await page.getByRole('checkbox', { name: /Tight layout/ }).check();
   await ready();
-  const rects = await page
-    .locator('.sheet-photo')
-    .evaluateAll((items) =>
-      items.map((e) => ({
-        x: e.offsetLeft,
-        y: e.offsetTop,
-        w: e.getBoundingClientRect().width,
-        h: e.getBoundingClientRect().height,
-      })),
-    );
+  const rects = await page.locator('.sheet-photo').evaluateAll((items) =>
+    items.map((e) => ({
+      x: e.offsetLeft,
+      y: e.offsetTop,
+      w: e.getBoundingClientRect().width,
+      h: e.getBoundingClientRect().height,
+    })),
+  );
   if (rects.length !== 12) throw new Error('Wrong tight piece count');
   const firstRow = rects.slice(0, 4);
   if (!firstRow.every((r) => r.y === firstRow[0].y))

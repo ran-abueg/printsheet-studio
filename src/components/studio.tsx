@@ -85,6 +85,7 @@ export default function Studio() {
   const [brushSize, setBrushSize] = useState(24);
   const [revision, setRevision] = useState(0);
   const [edited, setEdited] = useState('');
+  const [renderVersion, setRenderVersion] = useState(0);
   const [pdf, setPdf] = useState<Blob | null>(null);
   const [pdfBusy, setPdfBusy] = useState(false);
   const [pageIndex, setPageIndex] = useState(0);
@@ -230,6 +231,7 @@ export default function Studio() {
     let cancelled = false;
     async function render() {
       if (!original.current || !mask.current || !canvas.current) return;
+      setPdf(null);
       const layer = document.createElement('canvas');
       layer.width = 900;
       layer.height = 1100;
@@ -261,7 +263,10 @@ export default function Studio() {
         ctx.drawImage(img, -450, -250, 900, (900 * img.height) / img.width);
         ctx.restore();
       }
-      if (!cancelled) setEdited(canvas.current.toDataURL('image/png'));
+      if (!cancelled) {
+        setEdited(canvas.current.toDataURL('image/png'));
+        setRenderVersion(value => value + 1);
+      }
     }
     render().catch((e) => setError(e.message));
     return () => {
@@ -307,7 +312,7 @@ export default function Studio() {
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [edited, pkg, paper, marks, tight, layout]);
+  }, [edited, pkg, paper, marks, tight, layout, renderVersion]);
   useEffect(() => {
     if (!help) return;
     const previous = document.activeElement as HTMLElement | null;
@@ -926,7 +931,10 @@ export default function Studio() {
                   <>
                     <div className="control-section">
                       <h3>Dress for the occasion</h3>
-                      <p>Choose a style, then align the shoulders.</p>
+                      <p>
+                        {attireTemplates.length} photographic styles. Align the collar below your
+                        chin.
+                      </p>
                       <button
                         className="secondary"
                         disabled={importingAttire}
@@ -1533,6 +1541,7 @@ function Range({
       <span>{Number(value.toFixed(2))}</span>
       <input
         type="range"
+        aria-label={label}
         min={min}
         max={max}
         step={step}
