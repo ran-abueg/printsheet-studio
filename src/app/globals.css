@@ -1443,11 +1443,14 @@ footer button {
 }
 .resize-handle {
   position: absolute;
-  width: 12px;
-  height: 12px;
-  background: var(--resize-handle-bg);
-  border: 1.5px solid var(--transform-outline);
-  border-radius: 2px;
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  min-height: 16px;
+  background: #fff;
+  border: 2px solid var(--transform-outline);
+  border-radius: 3px;
+  box-shadow: 0 1px 4px #0003;
   pointer-events: auto;
   touch-action: none;
   z-index: 2;
