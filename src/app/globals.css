@@ -1594,7 +1594,7 @@ footer button {
   border-color: var(--green);
   background: var(--attire-selected-bg);
 }
-.attire-grid button:first-child {
+.attire-grid > button:first-child {
   grid-column: span 2;
 }
 .attire-grid .selected {
@@ -1975,7 +1975,7 @@ footer button {
   .attire-grid {
     grid-template-columns: repeat(4, 1fr);
   }
-  .attire-grid button:first-child {
+  .attire-grid > button:first-child {
     grid-column: span 4;
   }
 }
@@ -2253,7 +2253,7 @@ footer button {
   .attire-grid {
     grid-template-columns: 1fr 1fr;
   }
-  .attire-grid button:first-child {
+  .attire-grid > button:first-child {
     grid-column: span 2;
   }
 }
@@ -2267,4 +2267,35 @@ footer button {
   .spinner {
     animation-duration: 2s;
   }
+}
+
+.attire-card { position: relative; display: flex; flex-direction: column; min-width: 0; }
+.attire-card > button:first-child { width: 100%; flex: 1; }
+.attire-card .attire-card-delete {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid #fecaca;
+  border-radius: 50%;
+  color: #dc2626;
+  background: #fff;
+  box-shadow: 0 2px 6px #00000014;
+  opacity: 0;
+  pointer-events: none;
+}
+.attire-card:hover .attire-card-delete,
+.attire-card:focus-within .attire-card-delete {
+  opacity: 1;
+  pointer-events: auto;
+}
+.attire-card .attire-card-delete:hover { background: #fef2f2; border-color: #dc2626; }
+.attire-card .attire-card-delete:focus-visible { outline: 2px solid #dc2626; outline-offset: 2px; }
+@media (hover: none), (pointer: coarse) {
+  .attire-card .attire-card-delete { opacity: 1; pointer-events: auto; width: 36px; height: 36px; }
 }

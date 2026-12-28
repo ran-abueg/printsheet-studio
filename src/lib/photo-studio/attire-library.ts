@@ -34,3 +34,17 @@ export async function saveAttireTemplates(templates: AttireTemplate[]) {
     db.close();
   }
 }
+export async function deleteAttireTemplate(id: string) {
+  const db = await database();
+  try {
+    await new Promise<void>((resolve, reject) => {
+      const tx = db.transaction('templates', 'readwrite');
+      tx.objectStore('templates').delete(id);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error);
+    });
+  } finally {
+    db.close();
+  }
+}

@@ -3,6 +3,24 @@ import { loadImage } from './background-editor';
 export type AttireTemplate = { id: string; name: string; category: string; src: string };
 export const attireTemplates: AttireTemplate[] = [
   {
+    id: 'women-black-blazer',
+    name: 'Black blazer & blouse',
+    category: 'Women',
+    src: '/attire/women/black-blazer.png',
+  },
+  {
+    id: 'women-navy-blazer',
+    name: 'Navy blazer & blouse',
+    category: 'Women',
+    src: '/attire/women/navy-blazer.png',
+  },
+  {
+    id: 'women-white-blouse',
+    name: 'White collared blouse',
+    category: 'Women',
+    src: '/attire/women/white-blouse.png',
+  },
+  {
     id: 'photo-black-suit',
     name: 'Black suit & tie',
     category: 'Photographic',
@@ -98,14 +116,4 @@ export function applyAttireTransform(
   ctx.translate(width / 2 + t.x * width, height * 0.77 + t.y * height);
   ctx.rotate((t.rotation * Math.PI) / 180);
   ctx.scale(t.scale * (t.flip ? -1 : 1), t.scale * (t.flipY ? -1 : 1));
-}
-export async function generateAttire(photo: Blob, template: string) {
-  const endpoint = process.env.NEXT_PUBLIC_ATTIRE_API;
-  if (!endpoint) throw new Error('AI attire adapter is not configured.');
-  const body = new FormData();
-  body.append('image', photo);
-  body.append('template', template);
-  const response = await fetch(endpoint, { method: 'POST', body });
-  if (!response.ok) throw new Error('Attire service unavailable.');
-  return response.blob();
 }

@@ -29,7 +29,7 @@ The attire picker now includes three photographic styles: a classic black suit a
 
 **Delete attire** in the editor toolbar, or **Remove selected attire** in the Attire tab, removes only the active overlay. The original photo and other edits remain. Select Photo or Attire in the on-canvas toolbar to drag that layer, resize proportionally with corner handles, and rotate with the circular handle. Hold Shift while rotating to snap to 15-degree increments. The toolbar flips the selection horizontally or vertically. Handles also support arrow keys. Brush mode hides handles and accounts for photo rotation and flipping. Selection controls never appear in exports. Sliders remain available as an alternative. There is no automatic face alignment. The sample portrait is from Unsplash (photo-1500648767791-00dcc994a43e).
 
-Optional external adapters are documented in `.env.example`. Both receive multipart `image`; attire also receives `template`. They return an image blob and a non-2xx response on failure. Keep API secrets in your server adapter, not public environment variables. When enabling an adapter, update the app's privacy copy for your service and obtain any necessary user consent. No server endpoint or paid AI service is required out of the box.
+Optional external adapters are documented in `.env.example`. The background adapter receives multipart `image`. They return an image blob and a non-2xx response on failure. Keep API secrets in your server adapter, not public environment variables. When enabling an adapter, update the app's privacy copy for your service and obtain any necessary user consent. No server endpoint or paid AI service is required out of the box.
 
 ## Modules
 
@@ -37,7 +37,7 @@ Optional external adapters are documented in `.env.example`. Both receive multip
 - `layout-packer.ts`: unit conversions, physical-size packing, rotation, pagination.
 - `pdf-export.ts`: per-size raster crops, image embedding, crop marks, downloads.
 - `background-editor.ts`: validation, local/API removal adapter, mask brushes.
-- `attire-templates.ts`: template metadata, transforms, optional AI adapter.
+- `attire-templates.ts`: template metadata and transforms.
 
 The app does not certify passport or government ID compliance; check the issuing authority's requirements for background, framing, and permitted edits.
 
@@ -46,3 +46,9 @@ The app does not certify passport or government ID compliance; check the issuing
 The project includes unit tests and browser smoke scripts in `scripts/`. Set `CHROME_PATH` to a Chromium executable, or install Playwright's browser (`npx playwright install chromium`), then run `node scripts/smoke-test.mjs`. `node scripts/editor-controls-test.mjs` verifies mouse transforms, attire deletion, persistent imports, and tight PDF export. `node scripts/background-test.mjs` exercises the real model download and segmentation. Screenshots and test PDFs are written to the ignored `test-results/` directory.
 
 The installation currently reports an upstream Zod collection-validation denial-of-service advisory through IMG.LY ([GHSA-mrhx-c7xc-m3w5](https://github.com/advisories/GHSA-mrhx-c7xc-m3w5)). IMG.LY 1.7 requires Zod 3; npm's proposed automatic fix downgrades IMG.LY across breaking versions. The app supplies a fixed local configuration, and does not accept arbitrary user-provided validation schemas. Reassess this dependency before production deployment rather than forcing an incompatible Zod major version.
+
+
+
+### Women?s attire
+
+Three built-in transparent PNG templates are included in `public/attire/women`: black blazer with white blouse, navy blazer with ivory blouse, and white collared blouse. They are photorealistic generated assets, not photographs sourced from GitHub. They use the existing local drag/resize/rotate/flip controls and PDF rendering, with no runtime AI service, account, or generation charge. The AI wardrobe UI and server endpoint have been removed.

@@ -40,11 +40,10 @@ import {
   attireTemplates,
   defaultAttireTransform,
   applyAttireTransform,
-  generateAttire,
   loadAttireImage,
   type AttireTemplate,
 } from '@/lib/photo-studio/attire-templates';
-import { readAttireLibrary, saveAttireTemplates } from '@/lib/photo-studio/attire-library';
+import { readAttireLibrary, saveAttireTemplates, deleteAttireTemplate } from '@/lib/photo-studio/attire-library';
 import { exportPdf, downloadBlob, cropPhoto } from '@/lib/photo-studio/pdf-export';
 import TransformHandles from './transform-handles';
 import { photoPoint } from '@/lib/photo-studio/transform-utils';
@@ -124,6 +123,15 @@ export default function Studio() {
     setTransform(defaultAttireTransform);
     setPdf(null);
   };
+  async function removeSavedAttire(id: string) {
+    try {
+      await deleteAttireTemplate(id);
+      setCustomAttire((items) => items.filter((item) => item.id !== id));
+      setAttire((current) => current === id ? '' : current);
+    } catch {
+      setError('Could not delete saved attire. Please try again.');
+    }
+  }
   async function importAttire(files: FileList | null) {
     if (!files?.length) return;
     setImportingAttire(true);
@@ -932,7 +940,7 @@ export default function Studio() {
                     <div className="control-section">
                       <h3>Dress for the occasion</h3>
                       <p>
-                        {attireTemplates.length} photographic styles. Align the collar below your
+                        {attireTemplates.length} attire styles. Align the collar below your
                         chin.
                       </p>
                       <button
@@ -971,6 +979,7 @@ export default function Studio() {
                         {allAttire
                           .filter((t) => t.name.toLowerCase().includes(attireSearch.toLowerCase()))
                           .map((t) => (
+                            <div className="attire-card" key={t.id}>
                             <button
                               disabled={!source}
                               className={attire === t.id ? 'selected' : ''}
@@ -984,6 +993,18 @@ export default function Studio() {
                               <small>{t.category}</small>
                               {t.name}
                             </button>
+                            {customAttire.some((item) => item.id === t.id) && (
+                              <button
+                                type="button"
+                                className="attire-card-delete"
+                                aria-label={`Delete ${t.name} from collection`}
+                                title="Delete from collection"
+                                onClick={() => removeSavedAttire(t.id)}
+                              >
+                                <Trash size={16} aria-hidden="true" />
+                              </button>
+                            )}
+                            </div>
                           ))}
                       </div>
                     </div>
@@ -1030,28 +1051,6 @@ export default function Studio() {
                           Flip horizontally
                         </button>
                       </div>
-                    )}
-                    {process.env.NEXT_PUBLIC_ATTIRE_API && (
-                      <button
-                        disabled={!source || !!busy || !attire}
-                        className="secondary"
-                        onClick={async () => {
-                          setBusy('Applying AI attire…');
-                          try {
-                            const blob = await generateAttire(
-                              await (await fetch(edited)).blob(),
-                              attire,
-                            );
-                            await upload(new File([blob], 'ai-attire.png', { type: 'image/png' }));
-                          } catch (e) {
-                            setError((e as Error).message);
-                          } finally {
-                            setBusy('');
-                          }
-                        }}
-                      >
-                        Apply with AI service
-                      </button>
                     )}
                   </>
                 ) : (
